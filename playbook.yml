@@ -22,13 +22,13 @@
     # "Cannot retrieve result as auto_remove is enabled".
     # Это ожидаемое поведение: тесты успевают записать отчёты в bind-папки, а контейнер исчезает.
     # ignore_errors: true здесь нужен, чтобы пайплайн не падал из-за этой технической ошибки.
-    - name: Run tests (Do not mind ERROR - Cannot retrieve result as auto_remove is enabled)
+    - name: Run tests
       ignore_errors: true
       community.docker.docker_container:
         name: "api_tests-{{ profile }}"
         image: "localhost:5005/api_tests:{{ profile }}"
         state: started
-        auto_remove: true      # <-- контейнер удалится сразу после завершения тестов
+        auto_remove: false      # ← контейнер остаётся после завершения
         network_mode: host
         mounts:
           - type: bind
@@ -36,10 +36,10 @@
             target: "/var/run/docker.sock"
           - type: bind
             source: "/var/jenkins_home{{ pwd_result.stdout }}/allure-results"
-            target: /api_tests/target/allure-results
+            target: /api_tests/api-users-services/target/allure-results
           - type: bind
             source: "/var/jenkins_home{{ pwd_result.stdout }}/surefire-reports"
-            target: /api_tests/target/surefire-reports
+            target: /api_tests/api-users-services/target/surefire-reports
         env:
           PROFILE: "{{ profile }}"
         detach: false
