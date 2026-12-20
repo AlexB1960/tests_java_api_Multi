@@ -58,7 +58,7 @@ public class UserPatchTest {
         gottenUser.getPayload().getUser());
 
     //запрос получения из БД тестового пользователя по id
-    //UserCreateDto dbUser = usersServices.getExistedUserInDb(testUser.getPayload().getUser().getId());
+    UserCreateDto dbUser = usersServices.getExistedUserInDb(testUser.getPayload().getUser().getId());
 
     //проверка через БД обновленных данных ФИО тестового пользователя
     //usersServices.assertGottenUserFioDB(updatedUserData, dbUser);

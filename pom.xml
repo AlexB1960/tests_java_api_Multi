@@ -11,6 +11,7 @@
 
   <modules>
     <module>api-users-services</module>
+    <module>api-modules-services</module>
   </modules>
 
   <properties>
